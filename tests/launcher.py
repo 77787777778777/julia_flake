@@ -104,6 +104,8 @@ def test_kill_leaves_nothing_behind():
 def test_interrupt_closes_pluto():
     pluto = Terminal("pluto", "--no-browser")
     pluto.expect("to stop Pluto", 110)
+    # Right after that line, Pluto ends without its closing message.
+    time.sleep(1)
     processes = pluto.descendants()
     # While Pluto still updates the package registry in the background, that
     # task can take the first Ctrl-C.
